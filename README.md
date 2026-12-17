@@ -1,6 +1,13 @@
 # 12-State One-Hot Airlock Controller (Gowin GW5A / Sipeed Tang Primer 25K)
 
-A hardware-first, 12-state Finite State Machine (FSM) controller for an automated industrial airlock, designed from first principles using hand-drawn state diagram, truth tables, Boolean equations, and low-level structural SystemVerilog targeting the **Sipeed Tang Primer 25K** (**Gowin GW5A** FPGA).
+A hardware-first, 12-state Finite State Machine (FSM) controller for an automated industrial airlock, designed from first principles using a hand-drawn state diagram, truth tables, Boolean equations, and low-level structural SystemVerilog targeting the **Sipeed Tang Primer 25K** (**Gowin GW5A** FPGA).
+
+## Hardware Demonstration
+
+[![12-State One-Hot Airlock Controller — FPGA (Gowin GW5A / Sipeed Tang Primer 25K)](https://img.youtube.com/vi/f01e7e1W9bY/maxresdefault.jpg)](https://youtu.be/f01e7e1W9bY)
+
+*Click the image above to watch the full 23-minute walkthrough and live Tang Primer 25K demo on YouTube.*
+
 
 ## Project Overview
 
