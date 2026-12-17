@@ -71,6 +71,12 @@ Once the core 12-state airlock FSM and self-checking testbench are fully validat
 - **Communication & Telemetry Interfaces:** Adding standard serial protocol wrappers (such as SPI or UART) around the airlock engine so external microcontrollers or host systems can monitor real-time state transitions, fault/override flags, and operational telemetry.
 - **Portability Beyond the Dev Board:** Decoupling the core controller from development-board-specific utilities through clean register and bus boundaries, preparing the design for migration onto a custom PCB or target production environment.
 
+## Known Errata & Verification Notes
+
+During the hardware walkthrough and verification pass, a specification/design bug was identified in the airlock FSM's egress flow: in the exit state, the L_LOCK_I signal does not de-assert (go low) as intended, preventing standard egress in hardware. The rest of the state transitions and hardware I/O behave deterministically according to the implemented equations and flash configuration.
+
+Takeaway — State Diagram First: This issue reinforces a core rule of digital design: the state diagram and transition/output specification must be nailed down completely before deriving Karnaugh maps, logic equations, or structural HDL. Once the state diagram is sound, downstream logic derivation and hardware verification become straightforward; catching an ambiguity late shows why thorough state-level verification is just as critical as getting the circuit to toggle. (Correction noted on paper for a future revision.)
+
 ## Acknowledgments
 
 - **AI Engineering Co-Pilot (Gemini):** Assisted throughout the project with repository organization, README documentation, and co-piloting Boolean equation verification.
