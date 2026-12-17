@@ -23,7 +23,8 @@ This FPGA implementation builds upon the earlier discrete/EEPROM-based airlock c
 - **FPGA Board:** Sipeed Tang Primer 25K (`Gowin GW5A` family)
 - **EDA & Simulation:** Gowin EDA (synthesis, place-and-route, bitstream generation, and built-in/project simulation)
 - **Design Style:** Structural and continuous-assignment (`assign`) SystemVerilog aligned directly with hand-drawn schematics, truth tables, and simplified Boolean equations
-- Interactive Logic Simulation & Demonstration: CircuitVerse (used for pre-HDL schematic validation, static gate/latch verification, and interactive browser-based demonstration — [CircuitVerse Simulation Link]).
+- Interactive Logic Simulation & Demonstration: CircuitVerse (used for pre-HDL schematic validation, static gate/latch verification, and interactive browser-based demonstration — [12-State One-Hot Airlock Controller Walkthrough](https://circuitverse.org/users/487835/projects/automated-industrial-airlock-public)
+
 
 ## State Machine & Safety Interlocks
 
