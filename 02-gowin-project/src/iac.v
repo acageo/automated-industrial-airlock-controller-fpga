@@ -68,9 +68,10 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign r_inactive = 1'b0;
   assign r_enabled = 1'b1;
 
-   wire S00_Q, g_33_out, g_35_out, g_36_out, g_37_out, S06_Q, g_14_out, g_15_out, g_16_out, S07_Q, g_13_out, g_10_out, g_11_out, g_12_out, S08_Q, g_9_out, g_6_out, g_7_out, g_8_out, S09_Q, g_5_out, g_52_out, g_53_out, g_54_out, g_55_out, g_45_out, g_73_out, g_67_out, g_64_out, g_72_out, g_60_out, g_61_out, g_66_out, g_70_out, g_58_out, g_59_out, g_34_out, g_69_out, g_63_out, g_65_out, g_38_out, g_40_out, g_41_out, g_42_out, S01_Q, g_30_out, g_31_out, g_32_out, S02_Q, g_68_out, g_62_out, g_29_out, g_26_out, g_27_out, g_28_out, S03_Q, g_25_out, g_22_out, g_23_out, g_24_out, S04_Q, g_21_out, g_18_out, g_19_out, g_20_out, S05_Q, g_17_out, g_51_out, g_71_out, g_39_out, g_57_out, g_47_out, g_49_out, g_50_out, g_46_out, g_48_out, S10_Q, g_3_out, g_4_out, g_43_out, g_44_out, S11_Q, g_1_out, g_2_out, T4_DONE_BAR_out, T3_DONE_BAR_out, T2_DONE_BAR_out, T1_DONE_BAR_out, BTN_SOS_BAR_out, g_56_out, BTN_SRV_BAR_out, BTN_O_BAR_out, BTN_I_BAR_out;
+  wire S00_Q, g_33_out, g_35_out, g_36_out, g_37_out, S06_Q, g_14_out, g_15_out, g_16_out, S07_Q, g_13_out, g_10_out, g_11_out, g_12_out, S08_Q, g_60_out, g_61_out, g_9_out, g_6_out, g_7_out, g_8_out, S09_Q, g_5_out, g_52_out, g_53_out, g_54_out, g_55_out, g_45_out, g_73_out, g_67_out, g_64_out, g_72_out, g_66_out, g_70_out, g_58_out, g_59_out, g_34_out, g_69_out, g_63_out, g_65_out, g_38_out, g_40_out, g_41_out, g_42_out, S01_Q, g_30_out, g_31_out, g_32_out, S02_Q, g_68_out, g_62_out, g_29_out, g_26_out, g_27_out, g_28_out, S03_Q, g_25_out, g_22_out, g_23_out, g_24_out, S04_Q, g_21_out, g_18_out, g_19_out, g_20_out, S05_Q, g_17_out, g_51_out, g_71_out, g_39_out, g_57_out, g_47_out, g_49_out, g_50_out, g_46_out, g_48_out, S10_Q, g_3_out, g_4_out, g_43_out, g_44_out, S11_Q, g_1_out, g_2_out, T4_DONE_BAR_out, T3_DONE_BAR_out, T2_DONE_BAR_out, T1_DONE_BAR_out, BTN_SOS_BAR_out, g_56_out, BTN_SRV_BAR_out, BTN_O_BAR_out, BTN_I_BAR_out;
 
-  DflipFlop S00(S00_Q, CLOCK, g_73_out, r_inactive, w_RESET, r_enabled);
+
+  DflipFlop S00(S00_Q, CLOCK, g_73_out, r_inactive, w_RESET, r_enabled); 
   assign S_00 = S00_Q;
   assign g_33_out = S00_Q & BTN_I_BAR_out;
   assign g_35_out = g_33_out & w_BTN_O;
@@ -81,19 +82,22 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign g_14_out = S06_Q & w_T1_DONE;
   assign g_15_out = g_13_out | g_14_out;
   assign g_16_out = g_56_out & g_15_out;
-  DflipFlop S07(S07_Q, CLOCK, g_16_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S07(S07_Q, CLOCK, g_16_out, w_RESET, r_inactive , r_enabled);
   assign S_07 = S07_Q;
   assign g_13_out = S07_Q & T3_DONE_BAR_out;
   assign g_10_out = S07_Q & w_T3_DONE;
   assign g_11_out = g_9_out | g_10_out;
   assign g_12_out = g_56_out & g_11_out;
-  DflipFlop S08(S08_Q, CLOCK, g_12_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S08(S08_Q, CLOCK, g_12_out, w_RESET, r_inactive , r_enabled);
+  assign g_60_out = g_59_out | S08_Q;
+  assign g_61_out = S06_Q | g_60_out;
+  assign L_LOCK_I = g_61_out;
   assign S_08 = S08_Q;
   assign g_9_out = S08_Q & T4_DONE_BAR_out;
   assign g_6_out = S08_Q & w_T4_DONE;
   assign g_7_out = g_5_out | g_6_out;
   assign g_8_out = g_56_out & g_7_out;
-  DflipFlop S09(S09_Q, CLOCK, g_8_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S09(S09_Q, CLOCK, g_8_out, w_RESET, r_inactive , r_enabled);
   assign S_09 = S09_Q;
   assign g_5_out = S09_Q & T4_DONE_BAR_out;
   assign g_52_out = S09_Q & w_T4_DONE;
@@ -107,9 +111,6 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign L_LOCK_O = g_64_out;
   assign g_72_out = g_67_out | g_71_out;
   assign TRG_T4 = g_72_out;
-  assign g_60_out = g_59_out | g_67_out;
-  assign g_61_out = S06_Q | g_60_out;
-  assign L_LOCK_I = g_61_out;
   assign g_66_out = S08_Q | g_65_out;
   assign L_PRESS = g_66_out;
   assign g_70_out = S03_Q | S07_Q;
@@ -139,19 +140,19 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign g_26_out = S02_Q & w_T2_DONE;
   assign g_27_out = g_25_out | g_26_out;
   assign g_28_out = g_56_out & g_27_out;
-  DflipFlop S03(S03_Q, CLOCK, g_28_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S03(S03_Q, CLOCK, g_28_out, w_RESET, r_inactive , r_enabled);
   assign S_03 = S03_Q;
   assign g_25_out = S03_Q & T3_DONE_BAR_out;
   assign g_22_out = S03_Q & w_T3_DONE;
   assign g_23_out = g_21_out | g_22_out;
   assign g_24_out = g_56_out & g_23_out;
-  DflipFlop S04(S04_Q, CLOCK, g_24_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S04(S04_Q, CLOCK, g_24_out, w_RESET, r_inactive , r_enabled);
   assign S_04 = S04_Q;
   assign g_21_out = S04_Q & T4_DONE_BAR_out;
   assign g_18_out = S04_Q & w_T4_DONE;
   assign g_19_out = g_17_out | g_18_out;
   assign g_20_out = g_56_out & g_19_out;
-  DflipFlop S05(S05_Q, CLOCK, g_20_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S05(S05_Q, CLOCK, g_20_out, w_RESET, r_inactive , r_enabled);
   assign S_05 = S05_Q;
   assign g_17_out = S05_Q & T4_DONE_BAR_out;
   assign g_51_out = S05_Q & w_T4_DONE;
@@ -165,13 +166,13 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign g_50_out = g_48_out | g_49_out;
   assign g_46_out = S00_Q & BTN_I_BAR_out;
   assign g_48_out = g_46_out & BTN_O_BAR_out;
-  DflipFlop S10(S10_Q, CLOCK, g_4_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S10(S10_Q, CLOCK, g_4_out, w_RESET, r_inactive , r_enabled);
   assign S_10 = S10_Q;
   assign g_3_out = S10_Q ^ w_BTN_SRV;
   assign g_4_out = BTN_SOS_BAR_out & g_3_out;
   assign g_43_out = S10_Q & w_BTN_SRV;
   assign g_44_out = g_43_out & BTN_SOS_BAR_out;
-  DflipFlop S11(S11_Q, CLOCK, g_2_out, w_RESET, r_inactive , r_enabled);
+ DflipFlop S11(S11_Q, CLOCK, g_2_out, w_RESET, r_inactive , r_enabled);
   assign S_11 = S11_Q;
   assign g_1_out = S11_Q & BTN_SRV_BAR_out;
   assign g_2_out = w_BTN_SOS | g_1_out;
@@ -184,6 +185,6 @@ module Main(L_LOCK_I, L_LOCK_O, L_D_SPRAY, L_PRESS, TRG_T1, L_DE_PRESS, TRG_T2, 
   assign BTN_SRV_BAR_out = ~w_BTN_SRV;
   assign BTN_O_BAR_out = ~w_BTN_O;
   assign BTN_I_BAR_out = ~w_BTN_I;
-  
+
 endmodule
     
