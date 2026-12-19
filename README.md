@@ -30,7 +30,7 @@ This FPGA implementation builds upon the earlier discrete/EEPROM-based airlock c
 - **FPGA Board:** Sipeed Tang Primer 25K (`Gowin GW5A` family)
 - **EDA & Simulation:** Gowin EDA (synthesis, place-and-route, bitstream generation, and built-in/project simulation)
 - **Design Style:** Structural and continuous-assignment (`assign`) SystemVerilog aligned directly with hand-drawn schematics, truth tables, and simplified Boolean equations
-- Interactive Logic Simulation & Demonstration: CircuitVerse (used for pre-HDL schematic validation, static gate/latch verification, and interactive browser-based demonstration — [12-State One-Hot Airlock Controller Walkthrough](https://circuitverse.org/users/487835/projects/automated-industrial-airlock-public)
+- Interactive Logic Simulation & Demonstration: CircuitVerse (used for pre-HDL schematic validation, static gate/latch verification, and interactive browser-based demonstration — [12-State One-Hot Airlock Controller Walkthrough](https://circuitverse.org/users/487835/projects/v1-1-automated-industrial-airlock-public)
 
 
 ## State Machine & Safety Interlocks
@@ -79,11 +79,14 @@ Once the core 12-state airlock FSM and self-checking testbench are fully validat
 - **Communication & Telemetry Interfaces:** Adding standard serial protocol wrappers (such as SPI or UART) around the airlock engine so external microcontrollers or host systems can monitor real-time state transitions, fault/override flags, and operational telemetry.
 - **Portability Beyond the Dev Board:** Decoupling the core controller from development-board-specific utilities through clean register and bus boundaries, preparing the design for migration onto a custom PCB or target production environment.
 
-## Known Errata & Verification Notes
+## Hardware Demonstrations & Errata Verification
 
-During the hardware walkthrough and verification pass, a specification/design bug was identified in the airlock FSM's egress flow: in the exit state, the L_LOCK_I signal does not de-assert (go low) as intended, preventing standard egress in hardware. The rest of the state transitions and hardware I/O behave deterministically according to the implemented equations and flash configuration.
+- **Full Walkthrough (v1.0):** [12-State Airlock Controller — FPGA Demo](https://youtu.be/f01e7e1W9bY)
+- **Erratum Fix Verification (v1.1):** [12-State Airlock Controller (FPGA) — v1.1 Erratum Fix: L_LOCK_I in State S_09](https://youtu.be/nuboabtLrbU)
 
-Takeaway — State Diagram First: This issue reinforces a core rule of digital design: the state diagram and transition/output specification must be nailed down completely before deriving Karnaugh maps, logic equations, or structural HDL. Once the state diagram is sound, downstream logic derivation and hardware verification become straightforward; catching an ambiguity late shows why thorough state-level verification is just as critical as getting the circuit to toggle. (Correction noted on paper for a future revision.)
+### Known Errata (Resolved in v1.1)
+- **`L_LOCK_I` in State `S_09` (Exit):** Initial design erratum asserted `L_LOCK_I` HIGH during `S_09` (not a fault in the truth tables, Boolean equations, or structural SystemVerilog). Resolved on the output-logic side by removing the `S_09` term (single OR gate); the 12-state FSM transition core is unchanged.
+
 
 ## Acknowledgments
 
