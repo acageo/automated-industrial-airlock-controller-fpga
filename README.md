@@ -45,30 +45,37 @@ This FPGA implementation builds upon the earlier discrete/EEPROM-based airlock c
 
 ```text
 
+## Repository Structure
+
+```text
 automated-industrial-airlock-controller-fpga/
 ├── README.md
-|
+├── LICENSE
+├── .gitkeep
+├── IAC.gprj                                # Gowin EDA project file
 ├── 01-docs/
-|   |── 01-fpga-internal-logic/
-│       ├── 00-state-diagram/               # State flow, transitions, and safety interlock notes
-│       ├── 01-truth-tables/                # Next-state and Moore output truth tables
-│       ├── 02-equations/                   # Boolean equations for S00'–S11' and all 9 outputs
-│       └── 03-schematics/                  # Next-state and output logic schematics
-|   |── 02-hardware-setup-and-demo/
+│   ├── 01-fpga-internal-logic/
+│   │   ├── 00-state-diagram/               # State flow, transitions, and safety interlock notes
+│   │   ├── 01-truth-tables/                # Next-state and Moore output truth tables
+│   │   ├── 02-equations/                   # Boolean equations for S00'-S11 and all 9 outputs
+│   │   └── 03-schematics/                  # Next-state and output logic schematics
+│   └── 02-hardware-setup-and-demo/
 │       ├── 01-input-controls/              # Schematics
 │       ├── 02-output-actuators/            # Schematics
 │       └── 03-state-indicators/            # Schematics
-|
-├── 02-gowin-project/
-│   ├── iac.gprj                    <-- Opens directly in Gowin EDA
-│   └── src/
-│       ├── *.v                     <-- Structural Verilog RTL modules
-│       ├── *.cst                   <-- Tang Primer 25K J3 pin constraints
-│       └── *.sdc                   <-- Timing constraints
-|
-├── 03-sim/                                # Testbenches & VCD waveforms
-    ├──                                    # Directed & edge-case testbench
-    └── waveforms/                         # Simulation waveform notes and captures
+├── 02-rtl/
+│   ├── debounce/                           # Input debounce logic
+│   ├── flipflop/
+│   │   └── flipflop.v                      # Flip-flop / register RTL
+│   └── iac.v                               # Core airlock FSM RTL
+├── 03-sim/                                 # Testbenches, scripts, and waveforms
+├── 04-sw/                                  # Host-side / software utilities
+└── 05-gowin-project/
+    └── constraints/
+        ├── physical/
+        │   └── iac.cst                     # Tang Primer 25K physical pin constraints
+        └── timing/
+            └── iac.sdc                     # Timing constraints 
 
 ```
 

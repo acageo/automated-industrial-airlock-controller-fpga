@@ -1,0 +1,25 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5A-25A" pn="GW5A-LV25MG121NC1/I0">gw5a25a-002</Device>
+    <FileList>
+        <File path="rtl/debounce/debounce_btn_i.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_btn_o.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_btn_sos.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_btn_srv.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_btn_srv_single_cycle.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_reset.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_t1_done.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_t2_done.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_t3_done.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_t4_done.v" type="file.verilog" enable="1"/>
+        <File path="rtl/debounce/debounce_t4_done_single_cycle.v" type="file.verilog" enable="1"/>
+        <File path="rtl/flipflop/flipflop.v" type="file.verilog" enable="1"/>
+        <File path="rtl/iac.v" type="file.verilog" enable="1"/>
+        <File path="rtl/uart_airlock_bridge.v" type="file.verilog" enable="0"/>
+        <File path="constraints/physical/iac.cst" type="file.cst" enable="1"/>
+        <File path="constraints/timming/iac.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>
